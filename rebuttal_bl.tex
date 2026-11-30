@@ -1,0 +1,512 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[rebuttal]{cvpr}
+
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{wrapfig}
+\usepackage{svg}
+\usepackage{sidecap}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,citecolor=cvprblue,bookmarks=false]{hyperref}
+
+\usepackage[font=scriptsize,labelfont=bf]{caption}
+\usepackage[belowskip=-3pt,aboveskip=2pt]{caption}
+
+% Support for easy cross-referencing
+\usepackage[capitalize]{cleveref}
+\crefname{section}{Sec.}{Secs.}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+\crefname{table}{Tab.}{Tabs.}
+
+
+
+%==================== Writing Packages ============================
+%
+% %------------ for hyperref link ------------------------
+% \usepackage[breaklinks=true,colorlinks,bookmarks=false]{hyperref}
+
+\newtheorem{mydef}{Definition}
+\usepackage{dsfont}
+\usepackage{ulem}
+%
+%-----------------for equation definition --------------------
+\def\argmin{\operatornamewithlimits{arg\,min}}
+\def\argmax{\operatornamewithlimits{arg\,max}}
+\def\minimize{\operatornamewithlimits{minimize}}
+\def\maximize{\operatornamewithlimits{maximize}}
+
+%----------------for bib fontsize stuff----------------------
+% \usepackage[numbers]{natbib}
+% \setcitestyle{authoryear,open={((},close={))}}
+% \renewcommand{\bibfont}{\scriptsize}
+%-----------------for table stuff----------------------------
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+%-----------------for theorem stuff--------------------------
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+%-----------------for color stuff---------------------------
+\definecolor{dg}{rgb}{0,0.694,0.298}
+\definecolor{purple}{rgb}{0.4,0.176,0.569}
+\definecolor{royalblue}{RGB}{65,105,225}
+\usepackage{pifont}% http://ctan.org/pkg/pifont
+\newcommand{\cmark}{\textcolor{dg}{\ding{52}}}%
+\newcommand{\xmark}{\textcolor{red}{\ding{56}}}%
+
+%-----for figure & equation reference----------------------
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\reqref}[1]{Eq.~\eqref{#1}}
+\newcommand{\secref}[1]{Sec.~\ref{#1}}
+\newcommand{\tableref}[1]{Table~\ref{#1}}
+
+%------------ for basic abs definition --------------------
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+\def\eg{{e.g}\onedot} \def\Eg{{E.g}\onedot}
+\def\ie{{i.e}\onedot} \def\Ie{{I.e}\onedot}
+\def\cf{{c.f}\onedot} \def\Cf{{C.f}\onedot}
+\def\etc{{etc}\onedot} \def\vs{{vs}\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\etal{{et al}\onedot}
+\makeatother
+
+%------------ for author comments ------------------------
+\definecolor{americanrose}{rgb}{1.0, 0.01, 0.24}
+\newcommand{\yu}[1]{\textbf{\textcolor{blue}{Yu: #1}}}
+\newcommand{\felix}[1]{\textbf{\textcolor{magenta}{Felix: #1}}}
+\newcommand{\lan}[1]{\textbf{\textcolor{americanrose}{Lan: #1}}}
+\newcommand{\qing}[1]{\textbf{\textcolor{purple}{Qing: #1}}}
+
+\definecolor{royalblue}{RGB}{65,105,225}
+\newcommand{\highlight}[1]{\textbf{\textcolor{red}{#1}}}
+
+%------------ for rank highlights -----------------------
+\newcommand{\topone}[1]{\textbf{\textcolor{red}{#1}}}
+\newcommand{\toptwo}[1]{\textbf{\textcolor{purple}{#1}}}
+\newcommand{\error}[1]{\textbf{\textcolor{orange}{#1}}}
+
+
+%------------ for revision highlights ------------------
+\newcommand{\revised}{\textcolor[rgb]{0,0,1}}
+\newcommand{\response}{\textcolor[rgb]{1,0,0.5}}
+
+\definecolor{coralred}{HTML}{CE2029} %{RGB}{1.0, 0.25, 0.25}
+\newcommand{\rone}{\textbf{\textcolor{coralred}{p6Bs}}}
+\definecolor{mountainmeadow}{HTML}{30BA8F} %{RGB}{0.19, 0.73, 0.56}
+\newcommand{\rtwo}{\textbf{\textcolor{mountainmeadow}{W5F8}}}
+\definecolor{moonstoneblue}{HTML}{32127A} %{RGB}{0.45, 0.66, 0.76}
+\newcommand{\rthree}{\textbf{\textcolor{moonstoneblue}{5kQx}}}
+
+\renewcommand{\thefigure}{\Alph{figure}}
+\renewcommand{\thetable}{\Alph{table}}
+
+%%%%%%%%% PAPER ID  - PLEASE UPDATE
+\def\paperID{7351}
+\def\confName{CVPR}
+\def\confYear{2024}
+
+\begin{document}
+
+%%%%%%%%% TITLE - PLEASE UPDATE
+% \title{CosalPure: Learning Concept from Group Images for Robust Co-Saliency Detection}  % **** Enter the paper title here
+
+% \maketitle
+\thispagestyle{empty}
+% \appendixi
+
+%
+We value Reviewer \rone{}, \rtwo{}, and \rthree{} comments. \rone{} recognizes the topic's value and suggests extending the convincing idea to other areas. \rtwo{} agrees on the versatility of the proposed framework, aligning well with CoSOD. \rthree{} states that `the idea sounds good'.
+%
+% One major concern is the relationship between inpainting pretraining and our network design (\rone).
+% %
+% It is important to note that both inpainting pretraining and our network design approach leverage inpainting for single-image shadow removal, but from different perspectives: data-driven and model improvement.
+% %
+% In Sec. 3, we demonstrate the significant benefits of inpainting pretraining for shadow removal.
+% %
+% Building upon these insights, in Sec. 4, we explicitly integrate inpainting into shadow removal to fully harness its potential capabilities.
+% %
+% By combining the data-driven and model improvement approaches, our final version achieves the best results among all variants (Fig. 1 and Tab. 3).
+% %
+% % We kindly request reviewers to consider these points.
+% %
+% \noindent\highlight{(\rone, \rtwo) Effectiveness of inpainting branch and the shadow removal branch in Fig. 4.}
+% %
+% Based on our network architecture (Fig. 4), we zero out the outputs of the first shadow-removal encoder while preserving the second encoder and the decoder for the inpainting task. Remarkably, without any retraining or fine-tuning, the inpainting branch successfully fills in missing pixels (See \figref{fig:one}(c) vs.(d)) with consistent and smooth colors across the affected regions.
+% %
+% Similarly, we can remove the inpainting branch to focus solely on shadow removal. As depicted in \figref{fig:one}(a) vs. (b), the colors in the shadow region are recovered and resemble those of shadow-free regions in (a), albeit with some noticeable boundary effects.
+% %
+% \noindent\highlight{(\rone,\rtwo) Combination via `adaptive fusion'.} 
+
+%----------------------------Reviewer p6Bs --------------------------------------%
+%  如何把 the learned concept representation in the COSALPURE 作为一种 valuable cue for locating the co-salient targets in the subsequent co-sod method。
+
+%  算 localization ,attention map 中心点 和 ground truth 中心点距离
+
+% ===================
+% 补实验，用 CAM 说明 concept 有效性，找一种可能的concept 直接 segmentation 方案。和目前的工作的贡献不冲突，会在 未来工作中展示
+% ===================
+% 疑问？ concept 是由 diffusion 学习得到的，和 diffusion的参数绑定，本身shape 不是很大，不通过 diffusion 可以直接 去做分割吗？
+
+
+% review 假设 concept 直？ 因为本身是一个接做 segmentation 的工作
+% 强调和其他cosaliency 方法结合的困难
+% 需要重新训练，
+% 因为现在已有很多成熟的 SD 模型，我们的pipeline中可以直接利用已有的 SD 模型 而不需要重新训练，两个 stage 共用 SD 模型
+
+% 我们探索了更多的实验设置， 25% 和 75% adv images 对结果的影响，group image里 adv image 比例越高，学习到的 concept 质量会下降，但是任然足够好
+% ===================
+% 补实验，一个 图是 不同比例 adv images 学到的concept 可视化对比
+% 一张表 是 不同比例 adv images 后结果 25%，50%，75%
+% ===================
+
+% clean 上 结果下降 解释
+
+% 图 6，7 好的例子，只放 重建的结果，局部放大做展示
+
+\noindent\highlight{(\rtwo) Significance of preventing attacks for Co-SOD.} 
+%
+Enhancing CoSOD robustness in complex scenes is crucial. However, real-world corruption is diverse, and collecting/synthesizing corrupted data may not effectively cover infrequent yet challenging corruption scenarios.
+%
+\ding{182} Adversarial attacks serve not only for malicious assaults but also as \textbf{a means of identifying challenging and infrequent real-world scenarios.} Prior studies, e.g., adversarial blur (Q. Guo et al. NeurIPS 2020) and weather (J. Schmalfuss et al. ICCV 2023) (Y. Yu et al. CVPR 2022), demonstrate that adversarially optimized natural corruption occurs in reality. Compared with normal corruptions, adversarial counterparts can easily mislead powerful deep models, including Co-SOD [12].
+%
+%------------------------------------------------------------------------------
+\begin{wraptable}{r}{0.35\textwidth}
+\vspace{-10pt}
+\caption{Comparison on common corruptions.}
+\footnotesize
+\vspace{-3pt}
+    \centering
+    \label{tab:commoncorruptions}
+    % \resizebox{\textwidth}{15mm}
+    % \resizebox{1\linewidth}
+    \setlength{\tabcolsep}{8pt}
+    \resizebox{1.0\linewidth}{!}{
+\begin{tabular}{l|c|c|c|c}
+\hline 
+  & Defocus Blur & Fog & Frost & Snow \tabularnewline
+\hline
+ Source-only & 0.5653 & 0.5382 & 0.5247 & 0.5270 \tabularnewline
+ DiffPure & 0.4459 & 0.2702 & 0.3040 & 0.3400 \tabularnewline
+ DDA & 0.5472 & 0.5585 & 0.5180 & 0.5360
+ \tabularnewline
+ %
+\textsc{CosalPure} & \topone{0.6846} & \topone{0.5608} & \topone{0.6644} & \topone{0.5743} \tabularnewline
+\hline 
+\end{tabular}
+}
+\vspace{-15pt}
+\end{wraptable}
+%------------------------------------------------------------------------------
+%
+\ding{183} Our defense method can enhance Co-SOD robustness against unforeseen common corruptions.
+%
+We show that CosalPure significantly improves the robustness of a CoSOD technique (GICD) against common motion blur. In contrast, baselines (Diffpure and DDA) lead to performance degradation (see Sec.~5.4 and Tab.~4).
+%
+%=======================
+\begin{wrapfigure}{r}{0.33\textwidth}
+\centering
+\vspace{-20pt}
+\includegraphics[width=1\linewidth]{figure/fig_rebuttal3.pdf}
+\caption{Our method can address real corrupted images.}
+\label{fig:rebuttal_real}
+\vspace{-15pt}
+\end{wrapfigure}
+%=======================
+%
+Further evaluations of our method involve four unforeseen common corruptions, added to randomly selected 10 groups of Cosal2015 (see \tableref{tab:commoncorruptions}).
+%
+\ding{184} CosalPure can also enhances real corrupted images (See \figref{fig:rebuttal_real}).
+
+\noindent\highlight{(\rone) Novelties and uniqueness.} \ding{182} This is the initial use of diffusion to counter CoSOD attacks in a black-box manner, where our method operates without requiring any information from CoSODs.
+%
+\ding{183} This task is non-trivial, as leading robust-oriented diffusion models (\eg, [22] \& [11]) struggle to handle it (Sec.~3.3, Fig.6, and Table1\&2) due to the distinctive nature of CoSOD involving multiple images with unknown attacked images.
+%
+\ding{184} To overcome CoSOD challenges, we propose learning from group images for purification, utilizing their resilience to adversarial perturbations (Sec.~4.2).
+%
+This study represents the first integration of diffusion purification and concept learning, an aspect neglected in previous research.
+%---------------------------------------
+\begin{wraptable}{r}{0.33\textwidth}
+\vspace{-10pt}
+\caption{Comparison with 2 additional diffusion baselines.}
+%
+    \centering
+    \label{Table:baselines}
+    % \resizebox{\textwidth}{15mm}
+    % \resizebox{1\linewidth}
+    \setlength{\tabcolsep}{8pt}
+    \resizebox{1.0\linewidth}{!}{
+\begin{tabular}{l|cc|cc|cc}
+\hline 
+ \multirow{2}{*}{} & \multicolumn{2}{c|}{GICD} & \multicolumn{2}{c|}{GCAGC} & \multicolumn{2}{c}{PoolNet}\tabularnewline
+ & SR $\uparrow$  & $F_\beta$ $\uparrow$ &  SR $\uparrow$  & $F_\beta$ $\uparrow$  &  SR $\uparrow$  & $F_\beta$ $\uparrow$ \tabularnewline
+\hline 
+\hline
+ Source-Only & 0.3493 & 0.4038 & 0.5285 & 0.6302 & 0.5677 & 0.6095 \tabularnewline
+ %
+ SDEdit & 0.3836 & 0.4453 & 0.5617 & 0.6515 & 0.5697 & 0.6129 \tabularnewline
+ %
+ GDMP & 0.4508 & 0.5053 & 0.5815 & 0.6503 & 0.6578 & 0.6901
+ \tabularnewline
+ %
+\textsc{CosalPure} & \topone{0.5602} & \topone{0.6177} & \topone{0.5975} & \topone{0.6521}  & \topone{0.6908} & \topone{0.7258} \tabularnewline
+\hline 
+\end{tabular}
+}
+\vspace{-15pt}
+\end{wraptable}
+%---------------------------------------
+%
+
+\noindent\highlight{(\rthree) Two additional diffusion baselines.} We've compared with two diffusion models (i.e., DiffPure [22] and DDA [11]) in Table~1\&2, tailored for robustness.
+%
+Here, we supplement two additional diffusion baselines (\ie, SDEdit (C. Meng et al. ICLR 2022) and GDMP (J. Wang et al. Arxiv 2022)), and compare performance on Cosal2015.
+%
+%---------------------------------------------------------------------------------%
+\noindent\highlight{(\rone) Concept learning for co-salient localization.}
+%
+We validated that learned concepts contain location info. of co-salient objects (See Fig.5\& line337).
+%
+Inspired by the comments, we develop a new CoSOD:
+%
+each image and learned concept are input to DAAM [26] with a threshold (0.5) to obtain the respective saliency map.
+%
+% Comparing with SOTAs on Cosal2015 shows that the new method can perform CoSOD but may easily generate false salient regions (See \figref{fig:rebuttal_localization} \& \tableref{tab:rebuttal_localization}).
+Comparing with SOTAs on Cosal2015 shows that the new method can perform CoSOD but may easily generate false salient regions (See \figref{fig:rebuttal_localization} \& Table C), which is out-of-scope of this work and needs a comprehensive future exploration.
+%
+Compared to this new approach, CosalPure can enhance the robustness of any CoSODs.
+%
+%=======================
+\begin{wrapfigure}{r}{0.31\textwidth}
+\centering
+\vspace{-10pt}
+\includegraphics[width=1\linewidth]{figure/fig_rebuttal4.pdf}
+\captionsetup{singlelinecheck=off, justification=raggedright}
+\caption{Saliency maps via new CoSOD.}
+\label{fig:rebuttal_localization}
+\vspace{-10pt}
+\end{wrapfigure}
+%=======================
+
+% %
+% %------------------------------------------------------------------------------
+% \begin{wraptable}{r}{0.25\textwidth}
+% % \vspace{-13pt}
+% \caption{New CoSOD vs. SOTA CoSODs.}
+% \footnotesize
+% \vspace{-3pt}
+%     \centering
+%     \label{tab:commoncorruptions}
+%     % \resizebox{\textwidth}{15mm}
+%     % \resizebox{1\linewidth}
+%     \setlength{\tabcolsep}{8pt}
+%     \resizebox{1.0\linewidth}{!}{
+% \begin{tabular}{l|c|c|c}
+% \hline 
+%   & AP $\uparrow$ & $F_\beta$ $\uparrow$ & MAE $\downarrow$  \tabularnewline
+% \hline
+%  GICD & 0.7306 & 0.4038 & 0.1676 \tabularnewline
+%  GCAGC & 0.7853 & 0.6302 & 0.1570 \tabularnewline
+%  PoolNet & 0.7425 & 0.6095 & 0.1276
+%  \tabularnewline
+%  %
+% New CoSOD & 0.7112 & 0.6022 & 0.1864 \tabularnewline
+% \hline 
+% \end{tabular}
+% }
+% \label{tab:rebuttal_localization}
+% % \vspace{-15pt}
+% \end{wraptable}
+% %------------------------------------------------------------------------------
+%
+% image size 224 * 224
+%
+% after purify 
+% avg_x: 9.00 
+% avg_y: 10.18
+%
+% before pufiry
+% avg_x: 12.27
+% avg_y: 13.81
+%
+\noindent\highlight{(\rone) Ratios of adversarial images (\figref{fig:rebuttal_ratios}).}ratios We consider 3 ratios of adversarial images within a group and conduct experiments on Cosal2015 and GICD detector. As the ratio of adv. images becomes larger, GICD's performance w.o. CosalPure reduces significantly. In contrast, GICD's performance with CosalPure changes slightly over time. 
+%
+%=======================
+\begin{wrapfigure}{r}{0.25\textwidth}
+\centering
+\vspace{-13pt}
+\includegraphics[width=1\linewidth]{figure/fig_rebuttal2.pdf}
+\caption{Diff. ratios of adv. images.}
+\label{fig:rebuttal_ratios}
+\vspace{-10pt}
+\end{wrapfigure}
+%=======================
+
+\noindent\highlight{(\rone) Degradation in the clean group.}
+%
+All baselines and our method exhibit performance decline on clean images due to insufficient training on Co-SOD datasets (Tab. 2). Despite this limitation, CosalPure outperforms baselines on adv. examples, yielding a superior comprehensive score. Fine-tuning the diffusion model with Co-SOD datasets, while a potential solution, is beyond the current study's scope and warrants exploration in future research.
+%
+
+\noindent\highlight{(\rone, \rthree) Better visualizations.} Reconstructed images of baselines and our method in \figref{fig:rebuttal_vis} show CosalPure's superior ability to capture main subjects, surpassing DiffPure and DDA. DiffPure may distort subjects (\eg, camel transformed into a wooden house in the 2nd case). Purified group images are presented in the third row.
+%
+%----------------------------Reviewer 5kQx--------------------------------------%
+
+\noindent\highlight{(\rthree) Format of $\Upsilon$ in Eq.(5).}
+$\Upsilon$ signifies an injection process, with $\textbf{c}^*$ as a $1 \times 1024$ embedding for token `$S^*$'. Combined with other text tokens in $\mathbf{y}$, it's mapped to a $1 \times 77 \times 1024$ text embedding via a text encoder. 
+% %
+% %=======================
+% \begin{wrapfigure}{r}{0.38\textwidth}
+% \centering
+% \vspace{-10pt}
+% \includegraphics[width=1.0\linewidth]{figure/fig_rebuttal1.pdf}
+% \caption{Reconstructed images and purified group images.}
+% \label{fig:rebuttal_vis}
+% \vspace{-12pt}
+% \end{wrapfigure}
+% %=======================
+%
+%=======================
+\begin{figure}[b]
+\centering
+\vspace{-25pt}
+\includegraphics[width=0.9\linewidth]{figure/fig_rebuttal1.pdf}
+\caption{Reconstructed images and purified group images.}
+\label{fig:rebuttal_vis}
+\vspace{-24pt}
+\end{figure}
+%=======================
+
+%----------------------------Reviewer W5F8--------------------------------------%
+% Our approach is actually a more general approach for image purification, as a way to explore dealing with image degradation to enhance the robustness of CoSODs.
+% % 
+% Jadena (CVPR23), acknowledged by peers as an efficient adversarial co-saliency attack, merely serves as a typical form of image degradation utilized in our exploration.
+% % 
+% Our approach is not limited to handling adversarial attacks; rather, it holds significant potential in purifying various common corruptions.
+% % 
+% In CoSOD tasks, part of group images may be under common corruptions. For example, when capturing images in motion, some photos within a group image may be affected by motion blur. This can significantly impact the co-salient detection results.
+
+
+
+
+
+
+% ===================
+% 补实验, 多种 corruption, 只做 某些 group 展示, 说明 concept learning + concept purification 的有效性
+% 之前 bear 的case 可以用到
+% 找 原本 degradation CoSOD差的case
+% 处理后 CoSOD 好
+% ===================
+
+% 如果有可能的话,补真实数据
+
+% 就像其他审稿人所说的,我们的方法可以拓展到其他purification 领域.
+
+
+
+
+
+
+% $\Upsilon$ injection enhances $\textbf{c}^*$'s robustness.
+
+% In Eqn. 5, it is hard to understand how to optimize the c*. What is the format of Υ？
+%   y 是文本，原本 的 condition 方式 是将 y 的 所有token 的 表征 融合到一起
+% 在表征空间中新建一个 优化的 token 的表征 c* ，将 c* 代入 y 的语句中 进行融合
+% concept的向量会被注入整个句子y其他单词的文本空间来增强concept鲁棒性健壮性
+
+% 我们也补充了 comparison among different diffusion methods.
+% ===================
+% 补实验，加除了DiffPure 和 DDA 的 diffusion 方法
+% 
+% ===================
+%
+% \noindent\highlight{(\rthree) Illustration of purified group images.}
+%
+% 我们同样展示一些 处理后的 group image
+
+
+
+% 我们会改正审稿人提出的语法错误
+
+% 实验 list
+% ===================
+% 1. review 2 各种 degradation case
+%    finding case
+%   
+%    如果 bear 很好， 对 bear apply 各种 corruption
+%       motion blur
+%    确认了 camel 整个 group 共45
+%     motion blur 上 很多 case 处理结果很好
+%     defocus blur
+%     强度3太强了，改2
+%     fog
+%    
+%    只选择 GICD 作为 CoSOD
+%    
+%    每种 corruption 学习 1h，
+%    
+% ===================
+%       
+% 2. review 3 其他的 diffusion 方法compare
+
+% ===================
+% 3. review 1 25%, 75% adv 的 Cosal2015 结果
+%    75 % 时 好像 生成的concept 不是很好
+%    可以说是因为 adversarial 的程度太高，导致 concept learning困难？ 仍然有提升？
+%    running，25% ，75% learn完待评估
+%    先过 liif，再 Purification
+%    看钢琴 seed 53 能不能 用上
+% ===================
+
+
+
+% 4. review 1 CAM 说明 concept 有效性
+% 5. review 1 有可能的话 训练 concept 到 segment 方法
+% 6. review 2 真实拍摄 样本
+
+
+% %%%%%%%% REFERENCES
+% {
+%     \small
+%     \bibliographystyle{ieeenat_fullname}
+%     \bibliography{ref}
+% }
+
+% {
+% \noindent [A-1] Q. Guo, \etal. Watch out! motion is blurring the vision of your deep neural networks. in NeurIPS 2020. \\
+% \noindent [A-2] C. Meng, \etal. SDEdit: Image synthesis and
+% editing with stochastic differential equations. in ICLR 2022. \\
+% \noindent [A-3] J. Schmalfuss, \etal. Adversarial weather attacks for motion estimation. in ICCV, 2023.\\
+% \noindent [A-4] J. Wang, \etal. Guided diffusion model for adversarial purification. in Arxiv, 2022.\\
+% \noindent [A-5] Y. Yu, \etal. Towards robust rain removal against adversarial attacks: A comprehensive benchmark analysis and beyond. in CVPR, 2022.\\
+% }
+
+% \noindent [A-1] Q. Guo, F. Juefei-Xu, X. Xie, \etal. Watch out! motion is blurring the vision of your deep neural networks. in NeurIPS 2020. \\
+% \noindent [A-2] C. Meng, Y. Song, J. Song, \etal. SDEdit: Image synthesis and
+% editing with stochastic differential equations. in ICLR 2022. \\
+% \noindent [A-3] J. Schmalfuss, L. Mehl, A. Bruhn. Distracting downpour: Adversarial weather attacks for motion estimation. in ICCV, 2023.\\
+% \noindent [A-4] J. Wang, Z. Lyu, D. Lin, \etal. Guided diffusion model for adversarial purification. in Arxiv, 2022.\\
+% \noindent [A-5] Y. Yu, W. Yang, Y. P. Tan, \etal. Towards robust rain removal against adversarial attacks: A comprehensive benchmark analysis and beyond. in CVPR, 2022.\\
+
+
+
+\end{document}
+
+
+
