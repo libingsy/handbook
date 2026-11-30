@@ -1,1 +1,1 @@
-# lab-handbook
+# handbook
